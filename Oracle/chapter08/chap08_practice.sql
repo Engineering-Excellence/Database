@@ -1,0 +1,116 @@
+/* 8장 되새김 문제 */
+
+/* Q1-1. */
+SELECT D.DEPTNO
+     , D.DNAME
+     , E.EMPNO
+     , E.ENAME
+     , E.SAL
+FROM DEPT D,
+     EMP E
+WHERE D.DEPTNO = E.DEPTNO
+  AND E.SAL > 2000;
+
+/* Q1-2. */
+SELECT DEPTNO
+     , D.DNAME
+     , E.EMPNO
+     , E.ENAME
+     , E.SAL
+FROM DEPT D
+         NATURAL JOIN EMP E
+WHERE DEPTNO = DEPTNO
+  AND E.SAL > 2000;
+
+/* Q2-1. */
+SELECT D.DEPTNO
+     , D.DNAME
+     , TRUNC(AVG(E.SAL)) AS AVG_SAL
+     , MAX(E.SAL)        AS MAX_SAL
+     , MIN(E.SAL)        AS MIN_SAL
+     , COUNT(*)          AS CNT
+FROM DEPT D,
+     EMP E
+WHERE D.DEPTNO = E.DEPTNO
+GROUP BY D.DEPTNO, D.DNAME;
+
+/* Q2-2. */
+SELECT DEPTNO
+     , D.DNAME
+     , TRUNC(AVG(E.SAL)) AS AVG_SAL
+     , MAX(E.SAL)        AS MAX_SAL
+     , MIN(E.SAL)        AS MIN_SAL
+     , COUNT(*)          AS CNT
+FROM DEPT D
+         JOIN EMP E
+              USING (DEPTNO)
+WHERE DEPTNO = DEPTNO
+GROUP BY DEPTNO, D.DNAME;
+
+/* Q3-1. */
+SELECT D.DEPTNO
+     , D.DNAME
+     , E.EMPNO
+     , E.ENAME
+     , E.JOB
+     , E.SAL
+FROM DEPT D,
+     EMP E
+WHERE D.DEPTNO = E.DEPTNO(+)
+ORDER BY D.DEPTNO, E.ENAME;
+
+/* Q3-2. */
+SELECT D.DEPTNO
+     , D.DNAME
+     , E.EMPNO
+     , E.ENAME
+     , E.JOB
+     , E.SAL
+FROM DEPT D
+         LEFT OUTER JOIN EMP E
+                         ON D.DEPTNO = E.DEPTNO
+ORDER BY D.DEPTNO, E.ENAME;
+
+/* Q4-1. */
+SELECT D.DEPTNO AS DEPTNO
+     , D.DNAME
+     , E.EMPNO  AS EMPNO
+     , E.ENAME  AS ENAME
+     , E.MGR
+     , E.SAL
+     , E.DEPTNO AS DEPTNO_1
+     , S.LOSAL
+     , S.HISAL
+     , S.GRADE
+     , M.EMPNO  AS MGR_EMPNO
+     , M.ENAME  AS MGR_ENAME
+FROM DEPT D,
+     EMP E,
+     EMP M,
+     SALGRADE S
+WHERE D.DEPTNO = E.DEPTNO(+)
+  AND E.MGR = M.EMPNO(+)
+  AND E.SAL BETWEEN S.LOSAL(+) AND S.HISAL(+)
+ORDER BY D.DEPTNO, EMPNO;
+
+/* Q4-2. */
+SELECT D.DEPTNO AS DEPTNO
+     , D.DNAME
+     , E.EMPNO  AS EMPNO
+     , E.ENAME  AS ENAME
+     , E.MGR
+     , E.SAL
+     , E.DEPTNO AS DEPTNO_1
+     , S.LOSAL
+     , S.HISAL
+     , S.GRADE
+     , M.EMPNO  AS MGR_EMPNO
+     , M.ENAME  AS MGR_ENAME
+FROM DEPT D
+         LEFT OUTER JOIN EMP E
+                         ON D.DEPTNO = E.DEPTNO
+         LEFT OUTER JOIN EMP M
+                         ON E.MGR = M.EMPNO
+         LEFT OUTER JOIN SALGRADE S
+                         ON E.SAL BETWEEN S.LOSAL AND S.HISAL
+ORDER BY D.DEPTNO, EMPNO;
