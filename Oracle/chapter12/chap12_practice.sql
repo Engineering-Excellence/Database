@@ -1,0 +1,55 @@
+/* 데이터 정의어 */
+
+/* 12장 되새김 문제 */
+
+/* Q1. */
+CREATE TABLE EMP_HW
+(
+    EMPNO    NUMBER(4),
+    ENAME    VARCHAR2(10),
+    JOB      VARCHAR2(9),
+    MGR      NUMBER(4),
+    HIREDATE DATE,
+    SAL      NUMBER(7, 2),
+    COMM     NUMBER(7, 2),
+    DEPTNO   NUMBER(2)
+);
+
+DESC EMP_HW;
+
+/* Q2. */
+ALTER TABLE EMP_HW
+    ADD BIGO VARCHAR2(20);
+
+DESC EMP_HW;
+
+/* Q3. */
+ALTER TABLE EMP_HW
+    MODIFY BIGO VARCHAR2(30);
+
+DESC EMP_HW;
+
+/* Q4. */
+ALTER TABLE EMP_HW
+    RENAME COLUMN BIGO TO REMARK;
+
+DESC EMP_HW;
+
+/* Q5. */
+INSERT INTO EMP_HW (EMPNO, ENAME, JOB, MGR, HIREDATE, SAL, COMM, DEPTNO, REMARK)
+SELECT EMPNO
+     , ENAME
+     , JOB
+     , MGR
+     , HIREDATE
+     , SAL
+     , COMM
+     , DEPTNO
+     , NULL AS REMARK
+FROM EMP;
+
+SELECT *
+FROM EMP_HW;
+
+/* Q6. */
+DROP TABLE EMP_HW;
